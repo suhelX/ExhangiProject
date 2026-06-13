@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exchangi - India's Mega Variety Shopping Hub</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans antialiased text-gray-900 select-none">
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 bg-gradient-to-b from-[#FFF0D0] to-[#F1A208] z-50 flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="animate-bounce mb-4">
+            <h1 class="text-5xl font-black text-[#1F41BB] tracking-wider italic">exchangi<span class="text-white">.</span></h1>
+        </div>
+        <p class="text-sm font-bold text-blue-900">Bharat's Live Smart Exchange Ecosystem Loading...</p>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app-main-layout" class="w-full min-h-screen relative pb-24 hidden">
+        
+        <!-- HEADER SYSTEM -->
+        <header class="bg-gradient-to-b from-[#FCD34D] to-[#F59E0B] p-4 sticky top-0 z-30 shadow-md">
+            <div class="max-w-7xl mx-auto space-y-3">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="bg-[#2443D0] text-white px-4 py-1.5 rounded-md font-black italic text-sm shadow flex items-center space-x-1 cursor-pointer">
+                            <i class="fa-solid fa-bolt text-yellow-300"></i> <span>Flipkart Partner</span>
+                        </div>
+                        <h1 class="text-xl font-black text-blue-900 hidden md:block italic ml-2">exchangi.</h1>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <button id="btn-toggle-admin" class="bg-red-700 hover:bg-red-800 text-white font-black text-xs px-3 py-1.5 rounded-md shadow-md flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-screwdriver-wrench"></i> <span>+ Add Custom Product</span>
+                        </button>
+                        <div class="bg-white/80 text-gray-800 px-3 py-1 rounded-md font-bold text-xs flex items-center space-x-1"><i class="fa-solid fa-clock text-red-500"></i> <span>Minutes</span></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+                    <div class="flex items-center space-x-1 text-xs font-bold text-gray-900 bg-white/20 p-2 rounded max-w-max">
+                        <i class="fa-solid fa-location-dot text-red-600"></i>
+                        <span id="user-location-tag">Bargadi, Bakshi Ka Talab, Lucknow...</span>
+                    </div>
+
+                    <div class="relative md:col-span-2 flex items-center space-x-3">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-400 text-sm"></i>
+                            <input type="text" id="search-bar" placeholder="Pure India me kisi bhi brand ya color ka kapda ya joota khojein..." class="w-full bg-white text-gray-900 pl-10 pr-16 py-2.5 text-xs rounded-md shadow-inner border border-gray-200 font-semibold focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CATEGORY NAVIGATION TABS -->
+        <div class="bg-white py-3 border-b sticky top-[124px] md:top-[98px] z-20 shadow-sm">
+            <div class="max-w-7xl mx-auto flex space-x-3 overflow-x-auto px-4 scrollbar-none justify-start md:justify-center">
+                <button data-cat="all" class="category-tab active flex flex-col items-center space-y-1 flex-shrink-0 px-4">
+                    <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 shadow-inner"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <span class="text-xs font-bold">For You</span>
+                </button>
+                <button data-cat="Shirt" class="category-tab flex flex-col items-center space-y-1 flex-shrink-0 px-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700"><i class="fa-solid fa-shirt"></i></div>
+                    <span class="text-xs font-bold">Shirts</span>
+                </button>
+                <button data-cat="Shoes" class="category-tab flex flex-col items-center space-y-1 flex-shrink-0 px-4">
+                    <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-700"><i class="fa-solid fa-shoe-prints"></i></div>
+                    <span class="text-xs font-bold">Shoes</span>
+                </button>
+                <button data-cat="T-Shirt" class="category-tab flex flex-col items-center space-y-1 flex-shrink-0 px-4">
+                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700"><i class="fa-solid fa-vest"></i></div>
+                    <span class="text-xs font-bold">T-Shirts</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL MODAL (Upload New Products easily) -->
+        <div id="admin-panel-overlay" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+            <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg p-6 space-y-4">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <h3 class="text-sm font-black text-gray-900"><i class="fa-solid fa-upload text-amber-500 mr-2"></i>Upload Product to Catalog</h3>
+                    <button id="btn-close-admin" class="text-gray-400 hover:text-gray-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form id="form-admin-upload" class="space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-black text-gray-600 uppercase">Category</label>
+                            <select id="admin-product-category" class="w-full bg-gray-50 border p-2 text-xs rounded font-bold">
+                                <option value="Shirt">Shirt</option>
+                                <option value="Shoes">Shoes</option>
+                                <option value="T-Shirt">T-Shirt</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-gray-600 uppercase">Brand Name</label>
+                            <input type="text" id="admin-product-brand" required class="w-full bg-gray-50 border p-2 text-xs rounded font-bold">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-black text-gray-600 uppercase">Base Color</label>
+                            <input type="text" id="admin-product-color" required class="w-full bg-gray-50 border p-2 text-xs rounded font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-gray-600 uppercase">Design Title</label>
+                            <input type="text" id="admin-product-pattern" required class="w-full bg-gray-50 border p-2 text-xs rounded font-bold">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-black text-gray-600 uppercase">Price (INR)</label>
+                            <input type="number" id="admin-product-price" required class="w-full bg-gray-50 border p-2 text-xs rounded font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black text-gray-600 uppercase">MRP (INR)</label>
+                            <input type="number" id="admin-product-mrp" required class="w-full bg-gray-50 border p-2 text-xs rounded font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-600 uppercase mb-1">Product Photo</label>
+                        <div class="border-2 border-dashed border-amber-300 rounded-lg p-4 bg-amber-50/50 text-center relative cursor-pointer">
+                            <input type="file" id="admin-product-file" accept="image/*" required class="absolute inset-0 opacity-0 cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-amber-500 text-xl mb-1"></i>
+                            <p class="text-xs font-bold text-gray-700" id="upload-file-name">Click to upload catalog image</p>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-green-700 text-white font-black text-xs py-2.5 rounded shadow uppercase">Inject Into Catalog</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MAIN APPLICATION PAGES HOLDER -->
+        <main class="max-w-7xl mx-auto p-4">
+            
+            <!-- 1. MARKET HUB VIEWS -->
+            <div id="page-home" class="page-view active space-y-6">
+                <div class="rounded-xl overflow-hidden shadow-md relative bg-black h-48 border">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200" class="w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black p-6 flex flex-col justify-center text-white">
+                        <span class="text-[10px] bg-red-600 font-extrabold px-2 py-0.5 rounded w-max mb-1">LIVE INDIA SYSTEM</span>
+                        <h2 class="text-xl md:text-2xl font-black max-w-md">Old Wear Badlo, Brand New Varieties Pao!</h2>
+                    </div>
+                </div>
+
+                <div id="search-status-banner" class="hidden bg-blue-50 border border-blue-200 p-3 rounded-lg flex justify-between items-center text-xs text-blue-900 font-bold">
+                    <span>Filter Matching Catalog Results...</span>
+                    <span id="search-count-badge" class="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full">0</span>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-3 border-b pb-2">
+                        <h3 class="text-xs font-black text-gray-800 uppercase tracking-wider">All-India Active Products Portal</h3>
+                    </div>
+                    <div id="home-product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <!-- Items inject dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PRODUCT DETAILED INFO & SMART CAMERA EXCHANGE UPGRADE -->
+            <div id="page-detail" class="page-view hidden bg-white p-4 rounded-xl border shadow-sm max-w-5xl mx-auto space-y-4">
+                <button id="back-to-bazar" class="text-xs text-blue-700 font-black flex items-center space-x-1"><i class="fa-solid fa-arrow-left"></i> <span>Back to Catalog</span></button>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="w-full h-72 md:h-96 bg-gray-50 rounded-lg flex items-center justify-center p-4 border">
+                        <img id="detail-image" src="" class="max-h-full object-contain rounded-lg">
+                    </div>
+
+                    <div class="flex flex-col justify-between space-y-4">
+                        <div class="space-y-1">
+                            <span id="detail-category" class="text-[10px] bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded font-black uppercase">CATEGORY</span>
+                            <h2 id="detail-title" class="text-base md:text-xl font-black text-gray-900">Product Title</h2>
+                            <div class="flex items-baseline space-x-2 pt-1">
+                                <span id="detail-price" class="text-2xl font-black text-green-700">₹0</span>
+                                <span id="detail-mrp" class="text-xs text-gray-400 line-through">₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- ADVANCED CAMERA BASED EXCHANGE INTERFACE SYSTEM -->
+                        <div class="bg-slate-50 border-2 border-blue-200 rounded-xl p-4 space-y-3">
+                            <h4 class="text-xs font-black text-blue-900 flex items-center"><i class="fa-solid fa-camera text-blue-600 mr-2 text-sm"></i> 🔄 EXCHANGI SMART LIVE CAMERA EVALUATION</h4>
+                            <p class="text-[11px] text-gray-600 font-bold">Purane product ka photo live camera se click karke ya file upload karke condition batayein. Final checking aapke end par manually review hogi!</p>
+                            
+                            <button id="btn-exchange-buy" class="w-full bg-blue-600 text-white font-black text-xs py-2.5 rounded-md shadow uppercase tracking-wide">Initiate Old Wear Evaluation Form</button>
+
+                            <!-- Live Hidden Questionnaire Panel Container -->
+                            <div id="exchange-input-section" class="hidden pt-4 border-t-2 border-dashed border-gray-200 space-y-3 animate-fadeIn">
+                                
+                                <!-- Step A: Live Snapshot Trigger Area -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center bg-white p-3 border rounded-lg">
+                                    <div class="space-y-2">
+                                        <label class="block text-[10px] font-black text-gray-700 uppercase">Product Verification Media</label>
+                                        <div class="flex flex-col sm:flex-row gap-2">
+                                            <!-- Real-time Device Camera Activation Button -->
+                                            <button type="button" id="btn-activate-camera" class="bg-gray-800 text-white px-3 py-2 rounded text-[11px] font-black flex items-center justify-center space-x-1 flex-1">
+                                                <i class="fa-solid fa-video"></i> <span>Open Device Camera</span>
+                                            </button>
+                                            <div class="relative flex-1">
+                                                <input type="file" id="exchange-file-fallback" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer w-full">
+                                                <button type="button" class="w-full bg-gray-200 text-gray-800 px-3 py-2 rounded text-[11px] font-black flex items-center justify-center space-x-1"><i class="fa-solid fa-images"></i> <span>Choose Gallery</span></button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Camera Stream View / Static Image Placeholder Previewer -->
+                                    <div class="relative w-full h-32 bg-gray-100 rounded-lg border overflow-hidden flex items-center justify-center">
+                                        <video id="camera-stream" autoplay playsinline class="hidden w-full h-full object-cover"></video>
+                                        <canvas id="camera-canvas" class="hidden"></canvas>
+                                        <img id="exchange-preview-img" src="" class="hidden max-h-full object-contain">
+                                        <div id="camera-placeholder-text" class="text-center p-2 text-gray-400 text-[10px] font-bold">
+                                            <i class="fa-solid fa-camera-retro text-lg mb-1"></i><br>Live Image Captured Preview Box
+                                        </div>
+                                        <button type="button" id="btn-capture-snapshot" class="hidden absolute bottom-1 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[9px] font-black px-2 py-1 rounded shadow">CLICK SHOT</button>
+                                    </div>
+                                </div>
+
+                                <!-- Step B: Precise Condition Checklist Parameters -->
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block text-[10px] font-black text-gray-700 uppercase">How Old Is It?</label>
+                                        <select id="ex-age" class="w-full bg-white border p-2 text-[11px] rounded font-bold focus:outline-blue-500">
+                                            <option value="0-3">Less than 3 Months</option>
+                                            <option value="3-12">3 Months to 1 Year</option>
+                                            <option value="12+">More than 1 Year Old</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-black text-gray-700 uppercase">Any Tears / Holes?</label>
+                                        <select id="ex-damage" class="w-full bg-white border p-2 text-[11px] rounded font-bold focus:outline-blue-500">
+                                            <option value="none">No Structural Damage</option>
+                                            <option value="minor">Minor Stitch Openings</option>
+                                            <option value="major">Visible Torn Area/Holes</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-black text-gray-700 uppercase">Color Fading Status</label>
+                                        <select id="ex-fading" class="w-full bg-white border p-2 text-[11px] rounded font-bold focus:outline-blue-500">
+                                            <option value="bright">Looks Shiny & Bright</option>
+                                            <option value="medium">Mild/Slight Fading</option>
+                                            <option value="heavy">Highly Faded Material</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="button" id="btn-verify-exchange" class="w-full bg-green-700 text-white font-black text-xs py-2 rounded uppercase shadow">Submit & Apply Expected Pricing Structure</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <button id="btn-direct-buy" class="bg-amber-500 text-white font-black py-3 rounded-lg text-xs shadow">Buy Without Exchange</button>
+                            <button onclick="alert('Item locked in cart')" class="bg-orange-600 text-white font-black py-3 rounded-lg text-xs shadow">Add To Active Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. CHECKOUT FORM VIEW -->
+            <div id="page-checkout" class="page-view hidden bg-white p-5 rounded-xl border shadow-sm max-w-lg mx-auto space-y-4">
+                <button id="back-to-detail" class="text-xs text-blue-700 font-black flex items-center space-x-1"><i class="fa-solid fa-arrow-left"></i> <span>Back to Setup</span></button>
+                <h2 class="text-sm font-black text-gray-800 border-b pb-1.5 uppercase">Secure Gateway Address Form</h2>
+                
+                <form id="form-checkout" class="space-y-3">
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-600 uppercase">Customer Full Name</label>
+                        <input type="text" value="Suhel Khan" required class="w-full border p-2 text-xs rounded font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-600 uppercase">Shipping Address</label>
+                        <textarea required class="w-full border p-2 text-xs rounded font-semibold h-14">Bargadi, Bakshi Ka Talab, Lucknow, Uttar Pradesh - 226201</textarea>
+                    </div>
+
+                    <!-- BILLING METRICS INVOICE ENGINE -->
+                    <div class="bg-gray-50 border p-3 rounded-lg space-y-1.5">
+                        <h4 class="text-[10px] font-black text-gray-700 uppercase mb-1">Ecosystem Price Calculation</h4>
+                        <div class="flex justify-between text-xs font-semibold text-gray-600">
+                            <span>New Product Base Amount</span>
+                            <span id="bill-base-price">₹0</span>
+                        </div>
+                        <div id="bill-exchange-row" class="flex justify-between text-xs font-bold text-blue-700 hidden">
+                            <span>Estimated Exchange Reduction (Pending Review)</span>
+                            <span id="bill-exchange-discount">-₹0</span>
+                        </div>
+                        <hr class="border-dashed my-1">
+                        <div class="flex justify-between text-sm font-black text-gray-900">
+                            <span>Total Payable Amount</span>
+                            <span id="bill-final-payable" class="text-green-700 text-base">₹0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-orange-600 text-white font-black text-xs py-3 rounded-lg uppercase shadow">Proceed with Verification</button>
+                </form>
+            </div>
+
+            <!-- 4. GATEWAY SCREEN -->
+            <div id="page-payment" class="page-view hidden bg-white p-5 rounded-xl border shadow-sm max-w-lg mx-auto space-y-4">
+                <h2 class="text-sm font-black text-gray-800 border-b pb-1.5 uppercase">Choose Settlement Channel</h2>
+                <div class="bg-blue-50 border p-3 rounded-md text-xs text-blue-900 font-bold">
+                    🔒 Secured Order Valuation: <span id="payment-final-tag" class="text-base font-black text-green-700">₹0</span>
+                </div>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="payment-method" value="COD" checked class="h-4 w-4">
+                        <span class="text-xs font-black text-gray-800"><i class="fa-solid fa-hand-holding-dollar text-green-600 mr-2"></i> Cash on Delivery / Pay on Exchange Pick-Up</span>
+                    </label>
+                </div>
+                <button id="btn-confirm-order" class="w-full bg-green-700 text-white font-black text-xs py-3 rounded-lg uppercase shadow">Complete Order Registry</button>
+            </div>
+
+            <!-- 5. FINAL INVOICE SUCCESS SCREEN -->
+            <div id="page-success" class="page-view hidden text-center bg-white p-6 rounded-xl border shadow-sm max-w-lg mx-auto space-y-4 animate-scaleUp">
+                <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto text-green-600 text-2xl shadow-inner">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <h2 class="text-base font-black text-gray-900">Exchange Order Initiated!</h2>
+                    <p class="text-xs text-gray-400 font-bold">Aapki upload ki gayi image aur parameters register ho gaye hain. Delivery agent order pick up karte samay checks verify karega.</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg text-left text-xs space-y-1.5 border">
+                    <div class="font-bold text-gray-700">Item Name: <span id="success-item-name" class="text-gray-900 font-black">---</span></div>
+                    <div class="font-bold text-gray-700">Final Bill Payable: <span id="success-item-bill" class="text-green-700 font-black">₹0</span></div>
+                    <div class="font-bold text-gray-700">Exchange Media Registry: <span class="text-blue-600 font-black"><i class="fa-solid fa-paperclip"></i> Image Secured Saved</span></div>
+                </div>
+                <button id="btn-success-home" class="w-full bg-blue-600 text-white font-black text-xs py-2.5 rounded shadow">Continue Exploration</button>
+            </div>
+
+        </main>
+
+        <!-- APPLICATION FOOTER MENU CORES -->
+        <footer class="fixed bottom-0 left-0 right-0 bg-white border-t py-2 text-center shadow-lg z-40">
+            <div class="max-w-7xl mx-auto grid grid-cols-4 text-center">
+                <div id="logo-btn" class="text-blue-600 cursor-pointer flex flex-col items-center justify-center"><i class="fa-solid fa-house text-sm"></i><span class="text-[9px] font-black mt-0.5">Home</span></div>
+                <div onclick="alert('Features coming soon')" class="text-gray-400 cursor-pointer flex flex-col items-center justify-center"><i class="fa-solid fa-circle-play text-sm"></i><span class="text-[9px] font-bold mt-0.5">Play</span></div>
+                <div onclick="document.querySelector('[data-cat=\'all\']').click()" class="text-gray-400 cursor-pointer flex flex-col items-center justify-center"><i class="fa-solid fa-table-cells-large text-sm"></i><span class="text-[9px] font-bold mt-0.5">Categories</span></div>
+                <div onclick="alert('Account profile synced.')" class="text-gray-400 cursor-pointer flex flex-col items-center justify-center"><i class="fa-solid fa-user text-sm"></i><span class="text-[9px] font-bold mt-0.5">Account</span></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- REGISTER SECURE LOGIN OVERLAY SYSTEM VIEW -->
+    <div id="page-login" class="w-full min-h-screen bg-white p-6 flex flex-col justify-between items-center">
+        <div class="w-full max-w-sm space-y-5 pt-16">
+            <div class="text-center">
+                <h1 class="text-4xl font-black text-[#1F41BB] italic">exchangi<span class="text-amber-500">.</span></h1>
+                <p class="text-xs font-bold text-gray-400">All India Dynamic Mobile Evaluation System</p>
+            </div>
+            <form id="form-login" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-black text-gray-700 uppercase mb-1">Verified Portal Registry Access</label>
+                    <input type="text" id="login-id" required value="suhel.aktu@exchangi.com" class="w-full border-2 p-3 text-sm rounded font-bold focus:outline-blue-600">
+                </div>
+                <button type="submit" class="w-full bg-[#F59E0B] text-white font-black py-3 rounded text-xs uppercase tracking-wider">Verify Secure Code</button>
+            </form>
+            <form id="form-otp" class="space-y-3 hidden bg-gray-50 p-4 border rounded animate-fadeIn">
+                <div id="otp-hint-box" class="bg-amber-50 border p-2 rounded text-xs text-amber-900 font-bold text-center"></div>
+                <div>
+                    <input type="text" id="login-otp" maxlength="4" required class="w-full border p-2 text-center font-black text-lg rounded">
+                </div>
+                <button type="submit" class="w-full bg-blue-700 text-white font-black py-2 rounded text-xs uppercase">Boot Engine</button>
+            </form>
+        </div>
+        <div class="text-[10px] text-gray-400 font-bold">🔒 Encrypted Ecosystem Stream Secure.</div>
+    </div>
+
+    <!-- Script Mount -->
+    <script src="app.js"></script>
+</body>
+</html>
